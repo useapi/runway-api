@@ -1,6 +1,6 @@
 # Runway via useapi.net
 
-This extension connects the hosted useapi.net Runway MCP server (`useapi-runwayml`, 25 tools). The tools make video with Gen-4.5, Seedance, Kling, Veo and the other models Runway hosts, edit video with Aleph, animate characters with Act-Two, swap voices and lip sync, make images and Frames, upscale video to 4K and manage assets and tasks, on the user's own Runway accounts.
+This extension connects the hosted useapi.net Runway MCP server (`useapi-runwayml`, 24 tools). The tools make video with Gen-4.5, Seedance, Kling, Veo and the other models Runway hosts, animate characters with Act-Two, swap voices and lip sync, make images and Frames, upscale video to 4K and manage assets and tasks, on the user's own Runway accounts.
 
 - Endpoint: https://api.useapi.net/v1/runwayml/mcp (Streamable HTTP), authorized with the user's useapi.net API token in `USEAPI_TOKEN`.
 - Before the tools work, the user needs a useapi.net API token (https://useapi.net/docs/start-here/setup-useapi) and an account connected at https://useapi.net/docs/start-here/setup-runwayml.
