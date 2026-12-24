@@ -22,7 +22,7 @@ The script looks the account up by email before submitting. Note: `frames.mjs` d
 
 ## Prompts
 
-`prompts.json` is an array of prompt objects — `text_prompt` is the only required field. By default `exploreMode` is ON and `num_images` is 4. Optional fields include `style`, `aspect_ratio`, `diversity`, `seed`, and `num_images` (1 or 4). For reference images, upload them first with [POST /assets](https://useapi.net/docs/api-runwayml-v1/post-runwayml-assets?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api), then pass their asset ids as `imageAssetId1`, `imageAssetId2`, `imageAssetId3` and refer to them in the prompt as `@IMG_1`, `@IMG_2`, `@IMG_3`. Every supported parameter is documented on [POST /frames/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
+`prompts.json` is an array of prompt objects — `text_prompt` is the only required field. By default `exploreMode` is ON and `num_images` is 4. Explore Mode costs no credits and needs Runway's Unlimited plan. On any other plan set `"exploreMode": false`. Optional fields include `style`, `aspect_ratio`, `diversity`, `seed`, and `num_images` (1 or 4). For reference images, upload them first with [POST /assets](https://useapi.net/docs/api-runwayml-v1/post-runwayml-assets?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api), then pass their asset ids as `imageAssetId1`, `imageAssetId2`, `imageAssetId3` and refer to them in the prompt as `@IMG_1`, `@IMG_2`, `@IMG_3`. Every supported parameter is documented on [POST /frames/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
 
 ---
 

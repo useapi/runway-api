@@ -1,7 +1,7 @@
 {
   "name": "runway",
   "displayName": "Runway (useapi.net)",
-  "description": "Hosted Runway MCP server by useapi.net (24 tools): make video with Gen-4.5, Seedance, Kling, Veo and the other models Runway hosts, animate characters with Act-Two, lip sync, make images and Frames, upscale to 4K, on your own Runway accounts. Third-party paid service, not affiliated with Runway.",
+  "description": "Hosted Runway MCP server by useapi.net (24 tools): make video with Seedance 2.6, Kling 4.0, Gen-4.5, Veo 3.1 and the other models on Runway, edit video with Aleph 2.0, animate characters with Act-Two, lip sync, make images with Nano Banana 3, GPT Image 2.6 and Frames, upscale to 4K, on your own Runway accounts. Third-party paid service, not affiliated with Runway.",
   "author": {
     "name": "useapi.net",
     "url": "https://useapi.net"

@@ -1,17 +1,100 @@
-# Runway API examples: Gen-4.5 and Gen-4 image-to-video (useapi.net)
+# Runway API examples: Seedance 2.6, Kling 4.0 and Gen-4.5 video (useapi.net)
 
-Runnable Node.js examples for the [Runway API](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): generate Runway's own Gen-4.5, Gen-4 and Gen-4 Turbo text-to-video and image-to-video and Frames images, plus the models Runway hosts: Seedance 2.5, 2.0, 2.0 Fast and 2.0 Mini, Veo 3.1, Kling O3, 3.0 and 2.6, MiniMax H3 and H3 Max, Wan 3.0, 3.0 Prime and 2.6 Flash, FLUX 3, Grok Imagine 1.5, HappyHorse 1.0, Nano Banana Pro, 2, 2 Lite and Nano Banana, GPT Image 2, 1.5 and 1 Mini and Seedream 5, with Act-Two character animation, lip-sync, Kling 3.0 Motion Control and Topaz 4K upscale. It all runs through a REST API on your [Runway subscription](https://runway.com/pricing): Free, Standard $15, Pro $35, Max $95 or Team $69 a seat a month (as of October 2026). It spends your subscription's credits, which Runway's own developer API can't use, and no developer account is needed. Accounts on Runway's Unlimited plan can use credit-free `exploreMode` on images and most video models.
+Node.js examples for the [Runway API](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). They make Runway videos and images on your own [Runway subscription](https://runway.com/pricing): Standard $15 a month, Pro $35, Max $95 or Team $69 for each seat (as of December 2026). A video costs the same credits as in the Runway app, and you need no Runway developer account. useapi.net is a third-party service, not affiliated with Runway.
 
-Each example reads a list of prompts from `prompts.json`, submits them through the useapi.net Runway API, polls each task until it is final, and downloads every result — so you can queue a batch and come back to the winners.
+[![A fox in a green coat serves tea at a night market stall under paper lanterns, a frame of a Kling 4.0 video made with the Runway API](https://media.useapi.net/blog/2026-12-23-runway-21-models/fox-tea-stall-kling-4.0-720p-poster.jpg)](https://useapi.net/blog/261223r?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api)
+
+*Kling 4.0 on Runway, made from a text prompt through this API. [See the video, its prompt and samples of the other new models](https://useapi.net/blog/261223r?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).*
+
+## New in December 2026
+
+- **December 23:** [4K upscales without credits](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-upscale?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#explore-mode) on Runway's Pro, Max and Team plans, with `exploreMode`.
+- **December 23:** new video models: Kling 4.0, Kling 4.5, Gemini Omni 1.2 Flash, FLUX 3.1, LTX-2.5, MiniMax H3 Lite and more. Aleph 2.0 and FLUX Video Edit [change a video you already have](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#edit-or-extend-a-video).
+- **December 23:** [new image models](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models): Nano Banana 3, GPT Image 2.6, Seedream 5.5, Ideogram 4.6 and more.
+- **December 22:** [Seedance 2.6 and Seedance 2.6 Flash](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models): videos of up to 30 seconds with sound, up to 4K on Seedance 2.6.
+
+## Models and features
+
+These models run on Runway's Standard and higher plans. **Explore Mode** makes a video, an image or an upscale without credits. For videos and images it needs Runway's [Unlimited plan](https://help.runwayml.com/hc/en-us/articles/18053095835795-Unlimited-plan-details). [Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#services=runwayml) shows what each model costs on every plan.
+
+### Video
+
+All of them run on one call, [POST /videos/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). The [Runway API page](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) lists every length, size and shape.
+
+| Model | What it does | Explore Mode |
+|---|---|---|
+| [Kling 4.0](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `kling-4.0` | 3 to 30 seconds in up to 4K, always with sound. From text, a first and last frame or references. Also edits a video | at 720p |
+| [Kling 4.5](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `kling-4.5` | 3 to 45 seconds in 480p or 1080p, always with sound. From text or a first and last frame. Makes [cheaper drafts](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#drafts) first | yes |
+| [Aleph 2.0](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#edit-or-extend-a-video) `aleph-2` | Edits a video of 2 to 30 seconds from a prompt | yes |
+| [FLUX Video Edit](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#edit-or-extend-a-video) `flux-video-edit` | Edits a video of up to 15 seconds from a prompt | yes |
+| [Gemini Omni 1.2 Flash](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `gemini-omni-1.2-flash` | 3 to 15 seconds in up to 4K, always with sound. Also edits or extends a video | no |
+| [FLUX 3.1](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `flux-3.1` | 5 to 20 seconds in up to 4K, from text, a first frame or references | yes |
+| [LTX-2.5 Pro and Fast](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#a-video-that-follows-a-sound) `ltx-2.5-pro`, `ltx-2.5-fast` | Up to 10 seconds on Pro and 20 on Fast. Also makes a video that follows your voice recording or song | yes |
+| [Seedance 2.5 Flash](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `seedance-2-5-flash` | 4 to 30 seconds in 480p or 720p. Also edits or extends a video | yes |
+| [MiniMax H3 Lite](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `minimax-h3-lite` | 4 to 15 seconds in 480p or 768p, from text, frames or references | yes |
+| [Grok Imagine 1.5 Lite](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `grok-imagine-1.5-lite` | 1 to 15 seconds in up to 1080p, always with sound, from text or a first frame | yes |
+| [Seedance 2.6](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `seedance-2-6` | 4 to 30 seconds in up to 4K with sound, up to 50 reference files. Also edits or extends a video | at 720p |
+| [Seedance 2.6 Flash](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `seedance-2-6-flash` | The same in up to 1080p, with up to 20 reference files, for less than half the credits | at 720p |
+| [Seedance 2.5](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `seedance-2-5` | 4 to 30 seconds in up to 1080p, up to 50 reference files. Also edits or extends a video | at 480p or 720p |
+| [Seedance 2.0](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models), 2.0 Fast and 2.0 Mini `seedance-2`, `seedance-2-fast`, `seedance-2-mini` | 4 to 15 seconds. Like the other Seedance models on Runway, it accepts photos of real people | at 480p or 720p |
+| [Wan 3.0](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) and Wan 3.0 Prime `wan-3.0`, `wan-3.0-prime` | 2 to 30 seconds in up to 1080p, from text, frames or references | yes |
+| [MiniMax H3](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) and MiniMax H3 Max `minimax-h3`, `minimax-h3-max` | 5 to 15 seconds, up to 2K on MiniMax H3 | yes |
+| [FLUX 3](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `flux-3` | 5 to 20 seconds in up to 1080p. Also extends a video | yes |
+| [Gen-4.5](https://useapi.net/docs/api-runwayml-v1/post-runwayml-gen4_5-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) `gen4.5` | Runway's own model: 2 to 10 seconds, from text or a first frame | yes |
+| [Gen-4](https://useapi.net/docs/api-runwayml-v1/post-runwayml-gen4-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and [Gen-4 Turbo](https://useapi.net/docs/api-runwayml-v1/post-runwayml-gen4turbo-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) `gen4`, `gen4-turbo` | 5 or 10 seconds in 720p from a first frame. Turbo usually needs 1 to 2 minutes | yes |
+| [Kling O3](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#several-shots-in-one-video) `kling-o3-4k`, `kling-o3-pro`, `kling-o3-standard` | Up to 15 seconds, with up to 6 shots in one video | Pro and Standard, not 4K |
+| [Kling 3.0](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#several-shots-in-one-video) and Kling 2.6 `kling-3.0-pro`, `kling-3.0-standard`, `kling-2.6-pro`, `kling-2.6-i2v` | Up to 15 seconds and 5 shots on Kling 3.0, 5 or 10 seconds on Kling 2.6 | yes |
+| [Kling 3.0 Motion Control](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#move-a-character-like-a-person-in-a-video) `kling-3.0-motion-control` | Moves the character in your image like the person in your video | yes |
+| [Veo 3.1](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `veo-3.1` | 4, 6 or 8 seconds in 720p or 1080p, from text or a first and last frame | no |
+| [Grok Imagine 1.5](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models), HappyHorse 1.0 and Wan 2.6 Flash `grok-imagine-1.5`, `happyhorse-1.0`, `wan-2.6-flash` | Up to 15 seconds from a first frame. HappyHorse also from text | yes |
+
+### Images
+
+All of them run on [POST /images/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api), except Frames.
+
+| Model | What it does | Explore Mode |
+|---|---|---|
+| [Nano Banana 3](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `nano-banana-3` | Images in 1K to 8K, with up to 14 reference images | yes |
+| [GPT Image 2.6](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) Sunburst and Flare `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare` | 1K to 4K, up to 16 reference images, transparent background on request | yes |
+| [Seedream 5.5](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `seedream-5.5` | 1K to 4K, up to 10 reference images | yes |
+| [Ideogram 4.6](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `ideogram-4.6` | 2K or 4K, up to 5 reference images | yes |
+| [MAI Image 2.7](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `mai-image-2.7` | 1K or 2K, up to 5 reference images | yes |
+| [FLUX 3.1 Image](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) and FLUX 3 Image `flux-3.1`, `flux-3` | FLUX 3.1 makes images of 1 to 16 megapixels, FLUX 3 up to 4K | no |
+| [Recraft V4.1](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) Vector and Flash `recraft-v4.1-vector`, `recraft-v4.1-flash` | Vector makes an SVG file | no |
+| [FIBO 1.5](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `fibo-1.5` | 1 or 4 megapixels, with one reference image | no |
+| [Nano Banana Pro, 2, 2 Lite and Nano Banana](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) `nano-banana-pro`, `nano-banana-2`, `nano-banana-2-lite`, `nano-banana` | Pro and 2 make up to 4K, with up to 14 reference images | yes |
+| [GPT Image 2](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models), Seedream 5, FLUX.2 Max and FLUX.2 Klein `gpt-image-2`, `seedream-5`, `flux-2-max`, `flux-2-klein` | Up to 4K on GPT Image 2 and FLUX.2 Max | yes |
+| [Gen-4 Image](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#models) and Gen-4 Turbo Image `gen4`, `gen4-turbo` | Runway's own images, with up to 3 reference images | yes |
+| [Frames](https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Runway's older image model, known for its strong styles | yes |
+
+### More features
+
+| Feature | What it does |
+|---|---|
+| [Act-Two](https://useapi.net/docs/api-runwayml-v1/post-runwayml-gen4-act-two?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Moves a character like the person in your video |
+| [Act-Two voice swap](https://useapi.net/docs/api-runwayml-v1/post-runwayml-gen4-act-two-voice?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Replaces the voice in a video with one of Runway's voices |
+| [Lip sync](https://useapi.net/docs/api-runwayml-v1/post-runwayml-lipsync-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Makes a face in an image or a video speak your recording, or your text with an AI voice. The voices speak more than 28 languages |
+| [4K video upscale](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-upscale?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Makes a 4K copy of any video of up to 40 seconds with Topaz AI. It costs 2 credits a second, and none with `exploreMode` on Runway's Pro, Max, Team and Unlimited plans |
+| [Image to prompt](https://useapi.net/docs/api-runwayml-v1/get-runwayml-frames-describe?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Turns an image into a detailed prompt, without credits, on a free Runway account too |
+| [Webhooks](https://useapi.net/docs/api-runwayml-v1/get-runwayml-tasks-taskId?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) | Every job can send its result to your `replyUrl` |
+| [Team workspace](https://useapi.net/docs/api-runwayml-v1/post-runwayml-accounts-email?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#use-a-team-workspace) | Uses the credits of a paid Runway Team |
+
+## Examples
+
+Each example reads a list of prompts from `prompts.json`, sends them, waits for each result and downloads it.
 
 | Example | What it does | Tutorial |
 |---|---|---|
-| [`video/`](./video) | Batch-generate Gen-4.5 and Gen-4 video, text-to-video and first/last-frame image-to-video, with any hosted model selectable per prompt | [How to Generate Runway Gen Videos via API](https://useapi.net/docs/articles/runway-bash?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) |
-| [`frames/`](./frames) | Batch-generate high-fidelity Frames images, including up to three reference images (`@IMG_1`–`@IMG_3`) | [How to Batch-Generate Images with Runway Frames via API](https://useapi.net/docs/articles/runway-frames-script?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) |
+| [`video/`](./video) | Makes a batch of videos from text or images with Gen-4.5 or another model you name for each prompt | [How to Generate Runway Gen Videos via API](https://useapi.net/docs/articles/runway-bash?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) |
+| [`frames/`](./frames) | Makes a batch of Frames images, with up to three reference images (`@IMG_1` to `@IMG_3`) | [How to Batch-Generate Images with Runway Frames via API](https://useapi.net/docs/articles/runway-frames-script?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) |
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) v21 or newer (no dependencies to install), a useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api), and a connected [Runway account](https://useapi.net/docs/start-here/setup-runwayml?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) (one [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) covers every useapi.net API):
+You need three things:
+
+- [Node.js](https://nodejs.org) v21 or newer. There is nothing else to install.
+- A useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). One [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) covers every useapi.net API and 3 Runway accounts. Each extra $10 a month adds 3 more.
+- A connected [Runway account](https://useapi.net/docs/start-here/setup-runwayml?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
 
 ```bash
 git clone https://github.com/useapi/runway-api.git
@@ -19,17 +102,20 @@ cd runway-api/video
 node ./runwayml.mjs <API_TOKEN> <EMAIL>
 ```
 
-`API_TOKEN` is your useapi.net token and `EMAIL` is your connected Runway account email — every script looks the account up by email automatically. Edit `prompts.json` in each folder to queue your own prompts. Every supported parameter is documented on the [POST /videos/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and [POST /frames/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) endpoint pages.
+`API_TOKEN` is your useapi.net token and `EMAIL` is the email of your connected Runway account. Put your own prompts in the `prompts.json` of each folder. [POST /videos/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and [POST /frames/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) explain every parameter.
+
+In your own code you can leave out `email`. Each job then goes to one of your Runway accounts that has room for it.
 
 ## MCP server
 
 [![Runway MCP connector](https://glama.ai/mcp/connectors/net.useapi/runwayml/badges/score.svg)](https://glama.ai/mcp/connectors/net.useapi/runwayml)
 
-useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for Runway, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can use it on your Runway accounts. It has 24 tools: video with any of the 25 video models Runway hosts, among them Gen-4.5, Seedance 2.5, Kling O3, Veo 3.1, Wan 3.0 and MiniMax H3; Act-Two character animation, voice swap and lip sync; images with 13 models or Frames, and free image-to-prompt descriptions; Topaz 4K upscales; uploads, your task history and running tasks. Every generation tool takes `exploreMode`. Nothing to install or run locally.
+useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for Runway, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can use it on your Runway accounts. It has 24 tools. They make videos with every video model above, among them Seedance 2.6, Kling 4.0, Gen-4.5 and Veo 3.1, and images with every image model. They also run Act-Two, voice swap, lip sync, 4K upscales and image descriptions, and manage your files and tasks. Every tool that makes a video or an image takes `exploreMode`. Nothing to install or run locally.
 
 - Endpoint: `https://api.useapi.net/v1/runwayml/mcp`
 - Transport: Streamable HTTP
 - Authorization: your useapi.net API token in the `Authorization: Bearer …` header, and an account connected with the [Runway setup](https://useapi.net/docs/start-here/setup-runwayml?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). The Claude app and ChatGPT sign in with OAuth instead.
+- Listed in the official MCP Registry as `net.useapi/runwayml`
 
 Claude Code:
 
@@ -68,34 +154,58 @@ The install asks for your useapi.net API token and keeps it in the system keycha
 
 ## Common questions
 
-<!-- Follows the Runway API overview (useapi.net/docs/api-runwayml-v1), read 2026-10-22. Official: https://docs.dev.runwayml.com/guides/pricing/ and /guides/models/ ($0.01 per credit, re-read 2026-10-22; no Gen-4 video, Gen-4 Aleph, FLUX 3, Frames, lip sync, Kling 2.6, Kling 3.0 Motion Control, Wan 2.6 Flash or Wan 2.2 Animate; Seedance, Veo 3.1 and Act-Two ARE listed, at the same credit counts as the website, so no per-video prices are quoted here). Topaz is left out of the "doesn't sell" list, as on the overview. Sora 2 is gone: OpenAI shut it down on 2026-09-24. Plans: runway.com/pricing via the overview (Max yearly $76 / 9,500 credits = $0.008 a credit). The useapi.net subscription is never added into a comparison. -->
-<!-- MCP answer follows useapi.net/docs/api-runwayml-v1/mcp and its comparison (_includes/runway/mcp-vs-official.md in the docs repo). runway.com/mcp read 2026-11-21: sign in with your Runway app account, uses its credits; it does not mention Explore Mode, Act-Two, lip sync, Aleph, upscaling, asset upload or task history; mcp.runwayml.com tools/list answers 401 without sign-in. -->
+<!-- Follows useapi.net/docs/api-runwayml-v1, /post-runwayml-videos-create, /post-runwayml-videos-upscale and /mcp, read 2026-12-23. Official prices: https://docs.dev.runwayml.com/guides/pricing/ ($0.01 a credit, Gen-4.5 $0.12 a second), as on the overview. Max yearly: $76 a month, $0.008 a credit, Gen-4.5 $0.096 a second. Not sold by the developer API, as on the overview: Gen-4 video, FLUX 3, Frames, Lip Sync, Kling 3.0 Motion Control, image descriptions. The useapi.net subscription is never added into a comparison. -->
+<!-- The MCP answer follows useapi.net/docs/api-runwayml-v1/mcp (_includes/runway/mcp-vs-official.md in the docs repo), read 2026-12-23. -->
 
-- **Is there a Runway API?** Yes, through useapi.net. The useapi.net Runway API spends the credits of your Runway subscription, which Runway's own developer API can't use, and reaches models its [developer API](https://docs.dev.runwayml.com/guides/models/) doesn't sell: Gen-4 video, Frames, lip sync, FLUX 3, Kling 3.0 Motion Control and 2.6, and Wan 2.6 Flash (as of October 2026). Every model runs on one [unified endpoint](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
-- **Is there a Runway image-to-video API?** Yes, through useapi.net on your Runway subscription's credits. Upload the still with [POST /assets](https://useapi.net/docs/api-runwayml-v1/post-runwayml-assets?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and pass its `assetId` as `imageAssetId1` (the start frame) to [POST /videos/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). For a first-to-last-frame transition, add `imageAssetId2` on `kling-3.0-pro`, `kling-3.0-standard` or `veo-3.1`, while the Gen-4.x models take a start frame only. The [`video/`](./video) example does both.
-- **Which models can I use?** Through useapi.net, pick one per request with `model`: `gen4.5` (default), `gen4`, `gen4-turbo`, plus `seedance-2-5`, `seedance-2` / `-fast` / `-mini`, `veo-3.1`, `kling-o3-4k` / `-pro` / `-standard`, `kling-3.0-pro` / `-standard`, `kling-3.0-motion-control`, `kling-2.6-pro` / `-i2v`, `minimax-h3` / `minimax-h3-max`, `wan-3.0` / `wan-3.0-prime`, `wan-2.6-flash`, `flux-3`, `grok-imagine-1.5` and `happyhorse-1.0`.
-- **Where do I get an API key?** With useapi.net you need no Runway developer key: you call this API with a useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and connect your Runway account once with its email and password through the [Runway setup](https://useapi.net/docs/start-here/setup-runwayml?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). Create the Runway account with the email option (Google, Apple and SSO sign-ups aren't supported). A free Runway account gets unlimited Image Upscaler and Frames Describe runs through this API.
-- **How much does it cost?** Through useapi.net, Runway videos and images spend the monthly credits of the [Runway subscription](https://runway.com/pricing) you already pay for, the same credits each one uses in the Runway app. Runway's developer API can't spend those credits and sells its own at $0.01 each, while Max billed yearly works out to $0.008 a credit ($76 a month for 9,500 credits, as of October 2026). The [cost calculator](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#pricing) prices every model on every plan.
-- **Can I make images, animate characters and lip-sync too?** Yes, through useapi.net on the same Runway subscription: [Frames](https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and the [unified images endpoint](https://useapi.net/docs/api-runwayml-v1/post-runwayml-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) (FLUX 3 Image, Nano Banana Pro, GPT Image 2, Seedream 5 and more), [Act-Two](https://useapi.net/docs/api-runwayml-v1/post-runwayml-gen4-act-two?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api), [lip-sync](https://useapi.net/docs/api-runwayml-v1/post-runwayml-lipsync-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) in at least 28 languages and [4K upscale](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-upscale?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
-- **Is there a Runway MCP server?** Yes, through useapi.net: a hosted [Runway MCP server](https://useapi.net/docs/api-runwayml-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) with 24 tools that spreads tasks across several of your Runway accounts in one connection, with Explore Mode on every generation tool, nothing to install, and that also connects in the Claude app and ChatGPT. Runway's own hosted [Runway MCP](https://runway.com/mcp) signs in to one Runway account and doesn't publish its tool list; Explore Mode, Act-Two, lip sync, 4K upscales, uploads and task history are not mentioned on runway.com/mcp (checked November 21, 2026). The same useapi.net token also runs your own scripts and webhooks on your subscription credits, which Runway's developer API can't spend, so that is only available through useapi.net ([full comparison](https://useapi.net/docs/api-runwayml-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#useapinet-vs-runways-own-mcp-servers)).
-- **How many accounts can I connect?** Through useapi.net, one [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) covers every API and 3 Runway accounts, and each extra $10/month subscription adds 3 more. A request without `email` goes to an available connected account, so a batch spreads across all of them, and each account runs up to its `maxJobs` limit (1 to 10) at the same time.
-- More answers: [Runway API questions](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#questions) and the [Runway tutorial FAQ](https://useapi.net/docs/articles/runway-bash?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#frequently-asked-questions).
+### Is there a Runway API?
 
-## Tutorials
+Yes, through useapi.net it runs on the Runway subscription you already have. You get Gen-4 video, FLUX 3, Frames, lip sync and Kling 3.0 Motion Control, which Runway's own [developer API](https://docs.dev.runwayml.com/guides/pricing/) doesn't sell (as of December 2026).
 
-- [How to Generate Runway Gen Videos via API](https://useapi.net/docs/articles/runway-bash?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): text-to-video and first/last-frame image-to-video via the unified `videos/create` endpoint, the model lineup, and `exploreMode`
-- [How to Batch-Generate Images with Runway Frames via API](https://useapi.net/docs/articles/runway-frames-script?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): high-fidelity Frames images, styles, and up to three reference images
-- [Seedance 2.0 and 2.5 API Pricing: Every Route, Compared](https://useapi.net/docs/articles/seedance-2-api-pricing?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): Seedance on Runway, including real faces
+### How much does the Runway API cost?
+
+Through useapi.net, a second of Gen-4.5 video costs $0.096 on Runway Max billed yearly. Runway's [developer API](https://docs.dev.runwayml.com/guides/pricing/) charges $0.12 (as of December 2026). Each video uses the monthly credits of your Runway plan. The useapi.net [subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) is $15 a month on top. [Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#services=runwayml) has every model on every plan.
+
+### Can I use Seedance 2.6 and Kling 4.0 through the Runway API?
+
+Yes, through useapi.net both run on your Runway Standard plan or higher. Set `model` to `seedance-2-6` or `kling-4.0` on [POST /videos/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api). On Runway's Unlimited plan both make 720p videos without credits in Explore Mode. Seedance on Runway also accepts photos of real people.
+
+### Can I make Runway videos without spending credits?
+
+Yes, through useapi.net with `exploreMode` set to `true`, if your account has Runway's Unlimited plan. Most video models have it. Gemini Omni 1.2 Flash, Veo 3.1 and Kling O3 4K do not. Kling 4.0 and Seedance 2.6 run at 720p in it. A [4K upscale](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-upscale?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#explore-mode) needs no credits on Pro, Max and Team either. These jobs wait behind the paid ones, so they take longer.
+
+### Is there a Runway image-to-video API?
+
+Yes, through useapi.net, with Gen-4.5, Gen-4, Seedance 2.6, Kling 4.0 and more in the same call. Upload the picture with [POST /assets](https://useapi.net/docs/api-runwayml-v1/post-runwayml-assets?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and send its `assetId` to [POST /videos/create](https://useapi.net/docs/api-runwayml-v1/post-runwayml-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#first-and-last-frame). The [`video/`](./video) example does both steps for you with Gen-4.5, Gen-4, Kling 3.0 and Veo 3.1. Runway's developer API doesn't sell Gen-4 video.
+
+### How do I get a Runway API key?
+
+Through useapi.net you need no key from Runway. You use a useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) and connect your Runway account once with its email and password, as [Setup Runway](https://useapi.net/docs/start-here/setup-runwayml?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) shows. Create the Runway account with the email option, because an account made with Google, Apple or Single Sign-On has no password.
+
+### Is there a Runway MCP server?
+
+Yes, through useapi.net: a hosted [Runway MCP server](https://useapi.net/docs/api-runwayml-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) with 24 tools that shares the work between several Runway accounts. It has tools for Act-Two, lip sync, 4K upscales and your files, and takes Explore Mode. Runway's own [Runway MCP](https://runway.com/mcp) signs in with one account, and its page lists none of these ([comparison](https://useapi.net/docs/api-runwayml-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#useapinet-vs-runways-own-mcp-servers)).
+
+More answers: [Runway API questions](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#questions) and the [questions of the Runway tutorial](https://useapi.net/docs/articles/runway-bash?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api#frequently-asked-questions).
+
+## Tutorials and videos
+
+- [How to Generate Runway Gen Videos via API](https://useapi.net/docs/articles/runway-bash?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): text to video and image to video, step by step
+- [How to Batch-Generate Images with Runway Frames via API](https://useapi.net/docs/articles/runway-frames-script?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): Frames images, styles and reference images
+- [Runway: 21 New Models for Video and Images, Each with a Sample](https://useapi.net/blog/261223r?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): every new model with its prompt, credits and time
+- [Seedance 2.0 and 2.5 API Pricing: Every Route, Compared](https://useapi.net/docs/articles/seedance-2-api-pricing?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): what Seedance costs on Runway and elsewhere
+- [Sora 2 API Alternatives Compared, With Code](https://useapi.net/docs/articles/sora-2-api-alternatives?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api)
+- [How to Create AI Music Videos via API](https://useapi.net/docs/articles/create-music-videos-via-api?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api): music, video and lip sync
+- YouTube: [Noir Christmas, Runway Gen-4.5](https://www.youtube.com/watch?v=I8esy4sKMwo) and [Who is she? Runway Gen-4](https://youtube.com/shorts/R_P0dhahQAY)
+
+More example repos: [seedance-2-api](https://github.com/useapi/seedance-2-api), [kling-api](https://github.com/useapi/kling-api) and [minimax-api](https://github.com/useapi/minimax-api).
 
 ## About useapi.net
 
-[useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) is a third-party REST API for AI services. The Runway API runs on your [Runway subscription](https://runway.com/pricing), so you spend its credits at website rates instead of metered developer-API pricing. See the models and pricing on the [Runway API overview](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
+[useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) is a third-party REST API for AI services. The Runway API works with your own [Runway subscription](https://runway.com/pricing). The [Runway API page](https://useapi.net/docs/api-runwayml-v1?utm_source=github.com&utm_medium=referral&utm_campaign=runway-api) has all calls, models and links.
 
 Is Runway working right now? See the [status page](https://useapi.net/status?api=runwayml&utm_source=github.com&utm_medium=referral&utm_campaign=runway-api).
 
-Visit our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api) for any support questions and concerns.
-
-We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
+Ask questions on our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api). Guides and tutorials are on the [YouTube Channel](https://www.youtube.com/@useapi-net).
 
 ## License
 
