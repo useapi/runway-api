@@ -1,6 +1,6 @@
 [
     {
-        "text_prompt": "Your prompt goes here. By default exploreMode is ON and num_images is 4."
+        "text_prompt": "Your prompt goes here. By default exploreMode is OFF and num_images is 4."
     },
     {
         "text_prompt": "Your prompt goes here. You can optionally provide all the params supported by Frames, see https://useapi.net/docs/api-runwayml-v1/post-runwayml-frames-create",

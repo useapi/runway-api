@@ -1,6 +1,6 @@
 /*
 
-Script version 3.0, June 15, 2026
+Script version 3.1, December 25, 2026
 
 Script to generate images using prompts with Runway API by useapi.net
 For more details visit https://useapi.net/docs/api-runwayml-v1
@@ -134,7 +134,7 @@ async function submitFrames(apiToken, email, prompt, index) {
     const { text_prompt, aspect_ratio, diversity, style, seed, num_images,
             imageAssetId1, imageAssetId2, imageAssetId3 } = prompt;
 
-    const exploreMode = prompt?.exploreMode ?? true;
+    const exploreMode = prompt?.exploreMode ?? false;
 
     console.log(`🚀 Frames » Prompt #${index} • account ${email} • exploreMode ${exploreMode ? 'ON' : 'OFF'}`);
 
@@ -238,7 +238,7 @@ async function main() {
         process.exit(1);
     }
 
-    console.info('Script v3.0');
+    console.info('Script v3.1');
 
     console.info('Node version is: ' + process.version);
 
